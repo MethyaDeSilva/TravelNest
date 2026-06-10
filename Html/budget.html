@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculate and plan your travel budget with TravelNest's interactive budget planner." />
+  <title>Budget Planner – TravelNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪺</text></svg>" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🪺</div>Travel<span>Nest</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="budget.html" class="active">Budget</a>
+    <a href="generator.html">Trip Generator</a>
+    <a href="mood.html">Mood</a>
+    <a href="feedback.html" class="nav-cta">Feedback</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="destinations.html">🗺️ Destinations</a>
+  <a href="budget.html">💰 Budget Planner</a>
+  <a href="generator.html">🎲 Trip Generator</a>
+  <a href="mood.html">🎵 Travel Mood</a>
+  <a href="feedback.html">✉️ Feedback</a>
+</div>
+
+<div class="page-wrapper">
+
+<div class="page-hero">
+  <span class="section-label">✦ Smart Planning</span>
+  <h1 class="section-title">Trip Budget Planner</h1>
+  <p class="section-sub">Enter your trip details and get an instant breakdown of estimated costs across every category.</p>
+</div>
+
+<section>
+  <div class="planner-grid">
+    <!-- Form -->
+    <div>
+      <div class="planner-form-card">
+        <h2 style="font-family:var(--ff-head);font-size:1.3rem;color:var(--brown);margin-bottom:24px">✈️ Trip Details</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" class="form-control" placeholder="e.g. Paris, France" />
+          </div>
+          <div class="form-group">
+            <label for="travelers">No. of Travellers</label>
+            <input type="number" id="travelers" class="form-control" value="2" min="1" max="20" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Departure Date</label>
+            <input type="date" id="startDate" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="endDate">Return Date</label>
+            <input type="date" id="endDate" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency" class="form-control">
+            <option value="USD">🇺🇸 USD – US Dollar</option>
+            <option value="EUR">🇪🇺 EUR – Euro</option>
+            <option value="GBP">🇬🇧 GBP – British Pound</option>
+            <option value="JPY">🇯🇵 JPY – Japanese Yen</option>
+            <option value="AUD">🇦🇺 AUD – Australian Dollar</option>
+            <option value="LKR">🇱🇰 LKR – Sri Lankan Rupee</option>
+          </select>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--gray2);margin:24px 0" />
+        <h3 style="font-family:var(--ff-head);font-size:1.1rem;color:var(--brown);margin-bottom:20px">💸 Estimated Costs (per person)</h3>
+
+        <div class="form-group">
+          <label>✈️ Flights <span id="flightVal" class="range-val">$500</span></label>
+          <div class="range-wrap">
+            <input type="range" id="flightCost" min="0" max="5000" value="500" step="50" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🏨 Accommodation (per night) <span id="hotelVal" class="range-val">$80</span></label>
+          <div class="range-wrap">
+            <input type="range" id="hotelCost" min="0" max="1000" value="80" step="10" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🍽️ Food & Dining (per day) <span id="foodVal" class="range-val">$40</span></label>
+          <div class="range-wrap">
+            <input type="range" id="foodCost" min="0" max="500" value="40" step="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🚌 Transport (per day) <span id="transportVal" class="range-val">$20</span></label>
+          <div class="range-wrap">
+            <input type="range" id="transportCost" min="0" max="300" value="20" step="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🎭 Activities & Sightseeing (per day) <span id="activityVal" class="range-val">$30</span></label>
+          <div class="range-wrap">
+            <input type="range" id="activityCost" min="0" max="500" value="30" step="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🛍️ Shopping & Miscellaneous (total) <span id="miscVal" class="range-val">$100</span></label>
+          <div class="range-wrap">
+            <input type="range" id="miscCost" min="0" max="2000" value="100" step="25" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🛡️ Travel Insurance (total) <span id="insuranceVal" class="range-val">$50</span></label>
+          <div class="range-wrap">
+            <input type="range" id="insuranceCost" min="0" max="500" value="50" step="10" />
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--gray2);margin:24px 0" />
+        <h3 style="font-family:var(--ff-head);font-size:1.1rem;color:var(--brown);margin-bottom:16px">🎯 Budget Goal</h3>
+        <div class="form-group">
+          <label for="budgetGoal">Your Total Budget Limit</label>
+          <input type="number" id="budgetGoal" class="form-control" placeholder="e.g. 3000" min="0" />
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="calcBtn">Calculate Budget</button>
+          <button class="btn btn-ghost" id="resetBtn">Reset</button>
+          <button class="btn btn-moss" id="saveBtn">💾 Save Plan</button>
+        </div>
+      </div>
+
+      <!-- Saved Plans -->
+      <div id="savedPlans" style="margin-top:24px"></div>
+    </div>
+
+    <!-- Summary Panel -->
+    <div class="planner-summary" id="summaryPanel">
+      <div class="title">📊 Budget Summary</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:20px" id="tripName">Fill in your trip details to see the breakdown.</p>
+
+      <div id="expenseRows">
+        <div style="text-align:center;padding:32px 0;color:rgba(255,255,255,.3);font-size:.88rem">
+          Adjust the sliders to see your<br>budget breakdown here.
+        </div>
+      </div>
+
+      <div id="totalSection" class="hidden">
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.15);margin:8px 0 4px" />
+        <div class="total-row">
+          <span class="label">TOTAL ESTIMATE</span>
+          <span class="amount" id="totalAmount">—</span>
+        </div>
+        <div id="goalSection" class="hidden" style="margin-top:16px">
+          <div class="progress-bar-wrap">
+            <div class="progress-label">
+              <span>Budget used</span><span id="pctLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+          </div>
+          <p id="budgetStatus" style="font-size:.82rem;margin-top:8px"></p>
+        </div>
+
+        <div style="margin-top:20px;padding:16px;background:rgba(255,255,255,.07);border-radius:var(--r-sm)">
+          <div style="font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px">Per Day Average</div>
+          <div style="font-size:1.4rem;font-weight:700;color:var(--gold)" id="perDay">—</div>
+        </div>
+
+        <button class="btn btn-full mt-16" id="exportBtn" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)">📋 Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div style="margin-top:40px;background:var(--sand);border-radius:var(--r-lg);padding:28px">
+    <h3 style="font-family:var(--ff-head);font-size:1.1rem;color:var(--brown);margin-bottom:16px">💡 Budget Travel Tips</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+      <div style="background:var(--white);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:1.5rem;margin-bottom:6px">🕐</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--brown);margin-bottom:4px">Book Early</div>
+        <div style="font-size:.8rem;color:var(--brown2)">Flights booked 3–6 months ahead save up to 40%.</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:1.5rem;margin-bottom:6px">📅</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--brown);margin-bottom:4px">Travel Off-Peak</div>
+        <div style="font-size:.8rem;color:var(--brown2)">Shoulder seasons offer lower prices and fewer crowds.</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:1.5rem;margin-bottom:6px">🍜</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--brown);margin-bottom:4px">Eat Like a Local</div>
+        <div style="font-size:.8rem;color:var(--brown2)">Street food and local markets cost a fraction of tourist restaurants.</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:1.5rem;margin-bottom:6px">🚶</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--brown);margin-bottom:4px">Walk & Use Transit</div>
+        <div style="font-size:.8rem;color:var(--brown2)">Use public transport to cut daily transport costs significantly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Travel<span>Nest</span> 🪺</div>
+      <p class="footer-desc">Your trusted companion for discovering the world's most extraordinary destinations. Plan, dream, explore.</p>
+  <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+  <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+         <li><a href="index.html">HOME</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+         <li><a href="budget.html">Budget Planner</a></li>
+        <li><a href="generator.html">Trip Generator</a></li>
+        <li><a href="mood.html">Travel Mood</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="feedback.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="feedback.html">Help Centre</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TravelNest. All rights reserved.</span>
+    <span>Made with ❤️ for explorers everywhere</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="../js/main.js"></script>
+<script src="../js/budget.js"></script>
+</body>
+</html>

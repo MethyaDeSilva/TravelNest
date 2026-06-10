@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore 120+ destinations worldwide with filters, search, and detailed guides." />
+  <title>Destinations – TravelNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪺</text></svg>" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🪺</div>Travel<span>Nest</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="destinations.html" class="active">Destinations</a>
+    <a href="budget.html">Budget</a>
+    <a href="generator.html">Trip Generator</a>
+    <a href="mood.html">Mood</a>
+    <a href="feedback.html" class="nav-cta">Feedback</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="destinations.html">🗺️ Destinations</a>
+  <a href="budget.html">💰 Budget Planner</a>
+  <a href="generator.html">🎲 Trip Generator</a>
+  <a href="mood.html">🎵 Travel Mood</a>
+  <a href="feedback.html">✉️ Feedback</a>
+</div>
+
+<div class="page-wrapper">
+
+<div class="page-hero">
+  <span class="section-label">✦ Explore the World</span>
+  <h1 class="section-title" style="margin-bottom:12px">Destination Explorer</h1>
+  <p class="section-sub">Search and filter over 30 handpicked destinations across Europe, Asia, Americas and beyond.</p>
+</div>
+
+<!-- Search & Filters -->
+<div class="search-section">
+  <div class="search-wrap">
+    <div class="search-input-wrap">
+      <span class="icon">🔍</span>
+      <input type="search" id="searchInput" placeholder="Search destinations, countries, activities…" autocomplete="off" />
+    </div>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="europe">🇪🇺 Europe</button>
+    <button class="filter-btn" data-filter="asia">🌏 Asia</button>
+    <button class="filter-btn" data-filter="americas">🌎 Americas</button>
+    <button class="filter-btn" data-filter="oceania">🌊 Oceania</button>
+    <button class="filter-btn" data-filter="africa">🌍 Africa</button>
+  </div>
+  <div style="max-width:900px;margin:16px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <span style="font-size:.8rem;color:var(--brown2)">Sort by:</span>
+    <button class="filter-btn active" data-sort="name">Name A–Z</button>
+    <button class="filter-btn" data-sort="budget">Budget ↑</button>
+    <button class="filter-btn" data-sort="rating">Rating ↓</button>
+    <span id="resultCount" style="margin-left:auto;font-size:.82rem;color:var(--gray3)"></span>
+  </div>
+</div>
+
+<!-- Destination Grid -->
+<section>
+  <div class="cards-grid" id="destGrid">
+    <!-- Injected by JS -->
+  </div>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px 20px;color:var(--brown2)">
+    <div style="font-size:4rem;margin-bottom:16px">🔍</div>
+    <h3 style="font-family:var(--ff-head);font-size:1.5rem;color:var(--brown);margin-bottom:8px">No destinations found</h3>
+    <p>Try a different search term or remove a filter.</p>
+  </div>
+</section>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="destModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-hero" id="modalHero"></div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-facts" id="modalFacts"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div id="modalHighlights"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn btn-primary" id="modalSave">💾 Save to Wishlist</button>
+        <a href="budget.html" class="btn btn-outline">💰 Plan Budget</a>
+        <button class="btn btn-ghost" id="modalClose2">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Travel<span>Nest</span> 🪺</div>
+      <p class="footer-desc">Your trusted companion for discovering the world's most extraordinary destinations. Plan, dream, explore.</p>
+   <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+  <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+         <li><a href="index.html">HOME</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+         <li><a href="budget.html">Budget Planner</a></li>
+        <li><a href="generator.html">Trip Generator</a></li>
+        <li><a href="mood.html">Travel Mood</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="feedback.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="feedback.html">Help Centre</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TravelNest. All rights reserved.</span>
+    <span>Made with ❤️ for explorers everywhere</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="../js/main.js"></script>
+<script src="../js/destinations.js"></script>
+</body>
+</html>

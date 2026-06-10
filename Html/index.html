@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TravelNest – Discover breathtaking destinations, plan your dream trip and get inspired." />
+  <title>TravelNest – Explore the World</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪺</text></svg>" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <meta name="theme-color" content="#c1440e" />
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">🪺</div>
+    Travel<span>Nest</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="budget.html">Budget</a>
+    <a href="generator.html">Trip Generator</a>
+    <a href="mood.html">Mood</a>
+    <a href="feedback.html" class="nav-cta">Feedback</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="destinations.html">🗺️ Destinations</a>
+  <a href="budget.html">💰 Budget Planner</a>
+  <a href="generator.html">🎲 Trip Generator</a>
+  <a href="mood.html">🎵 Travel Mood</a>
+  <a href="feedback.html">✉️ Feedback</a>
+</div>
+
+<!-- ── Hero ── -->
+<div class="page-wrapper">
+<section class="hero" id="home"><!-- Built by home.js --></section>
+
+<!-- ── Stats ── -->
+<div class="stats-bar" id="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="num" data-target="120">0</div>
+      <div class="label">Destinations</div>
+    </div>
+    <div class="stat-item">
+      <div class="num" data-target="48">0</div>
+      <div class="label">Countries</div>
+    </div>
+    <div class="stat-item">
+      <div class="num" data-target="25000">0</div>
+      <div class="label">Happy Travellers</div>
+    </div>
+    <div class="stat-item">
+      <div class="num" data-target="98">0</div>
+      <div class="label">% Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Featured Destinations ── -->
+<section class="destinations-section">
+  <div class="section-header">
+    <span class="section-label">✦ Handpicked for You</span>
+    <h2 class="section-title">Trending Destinations</h2>
+    <p class="section-sub">Curated picks from our travel experts — each one promising an unforgettable experience.</p>
+  </div>
+  <div class="dest-featured">
+    <!-- BIG CARD — Paris -->
+    <div class="dest-card-big" onclick="location.href='destinations.html'">
+      <img
+        src="../images/paris.jpeg"
+        alt="Paris, France — Eiffel Tower"
+        style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#1a3a4a,#2d5a6b);position:absolute;inset:0;align-items:center;justify-content:center;font-size:7rem">🗼</div>
+      <div class="dest-card-overlay">
+        <div class="badge">TRENDING</div>
+        <h3>Paris, France</h3>
+        <p>City of Light • Romance • Art</p>
+      </div>
+    </div>
+
+    <!-- 4 SMALL CARDS -->
+    <div class="dest-small-grid">
+      <!-- Bali -->
+      <div class="dest-card-sm" onclick="location.href='destinations.html'">
+        <img
+          src="../images/bali.jpg"
+          alt="Bali, Indonesia"
+          style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#3a6741,#6b9466);position:absolute;inset:0;align-items:center;justify-content:center;font-size:3rem">🌿</div>
+        <div class="dest-card-overlay"><h3 style="font-size:1.1rem">Bali</h3><p style="font-size:.78rem">Tropical Paradise</p></div>
+      </div>
+
+      <!-- Rome -->
+      <div class="dest-card-sm" onclick="location.href='destinations.html'">
+        <img
+          src="../images/rome.jpg"
+          alt="Rome, Italy"
+          style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#8b2c0a,#c1440e);position:absolute;inset:0;align-items:center;justify-content:center;font-size:3rem">🏛️</div>
+        <div class="dest-card-overlay"><h3 style="font-size:1.1rem">Rome</h3><p style="font-size:.78rem">Eternal City</p></div>
+      </div>
+
+      <!-- Kyoto -->
+      <div class="dest-card-sm" onclick="location.href='destinations.html'">
+        <img
+          src="../images/kyoto.jpeg"
+          alt="Kyoto, Japan"
+          style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#2d2d5e);position:absolute;inset:0;align-items:center;justify-content:center;font-size:3rem">⛩️</div>
+        <div class="dest-card-overlay"><h3 style="font-size:1.1rem">Kyoto</h3><p style="font-size:.78rem">Ancient Japan</p></div>
+      </div>
+
+      <!-- Santorini -->
+      <div class="dest-card-sm" onclick="location.href='destinations.html'">
+        <img
+          src="../images/santorini.jpg"
+          alt="Santorini, Greece"
+          style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#2a5a8b,#4a8ab5);position:absolute;inset:0;align-items:center;justify-content:center;font-size:3rem">🏖️</div>
+        <div class="dest-card-overlay"><h3 style="font-size:1.1rem">Santorini</h3><p style="font-size:.78rem">Greek Islands</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px">
+    <a href="destinations.html" class="btn btn-outline btn-lg">View All Destinations →</a>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section style="background:var(--sand)">
+  <div class="section-header center">
+    <span class="section-label">✦ Everything You Need</span>
+    <h2 class="section-title">Plan Your Perfect Trip</h2>
+    <p class="section-sub">Everything you need to turn wanderlust into a real adventure.</p>
+  </div>
+  <div class="cards-grid">
+    <!-- Destinations Card -->
+    <div class="card fade-up">
+      <div style="position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,#1a3a4a,#2d5a6b);">
+        <img
+          src="../images/destinationsmall card.jpeg"
+          alt="Explore Destinations"
+          style="width:100%;height:100%;object-fit:cover;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:4rem;position:absolute;inset:0;">🗺️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Destinations</div>
+        <h3 class="card-title">Explore 120+ Places</h3>
+        <p class="card-desc">Browse curated destination guides with cultural tips, best seasons, and hidden gems.</p>
+        <a href="destinations.html" class="btn btn-ghost btn-sm">Browse →</a>
+      </div>
+    </div>
+
+    <!-- Budget Planner Card -->
+    <div class="card fade-up delay-1">
+      <div style="position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,#4a3a1a,#7b6a2d);">
+        <img
+          src="../images/budgetsmall card.jpeg"
+          alt="Budget Planner"
+          style="width:100%;height:100%;object-fit:cover;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:4rem;position:absolute;inset:0;">💰</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Budget Planner</div>
+        <h3 class="card-title">Plan Your Expenses</h3>
+        <p class="card-desc">Calculate flights, hotels, food and activities to build a realistic travel budget.</p>
+        <a href="budget.html" class="btn btn-ghost btn-sm">Plan Budget →</a>
+      </div>
+    </div>
+
+    <!-- Trip Generator Card -->
+    <div class="card fade-up delay-2">
+      <div style="position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,#1a4a2a,#2d7b4a);">
+        <img
+          src="../images/suprice.jpeg"
+          alt="Trip Generator"
+          style="width:100%;height:100%;object-fit:cover;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:4rem;position:absolute;inset:0;">🎲</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Trip Generator</div>
+        <h3 class="card-title">Surprise Destination</h3>
+        <p class="card-desc">Tell us your vibe and let our generator suggest the perfect destination for you.</p>
+        <a href="generator.html" class="btn btn-ghost btn-sm">Generate Trip →</a>
+      </div>
+    </div>
+
+    <!-- Travel Mood Card -->
+    <div class="card fade-up delay-3">
+      <div style="position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,#1a2a4a,#2d4a7b);">
+        <img
+          src="../images/beach.jpeg"
+          alt="Travel Mood"
+          style="width:100%;height:100%;object-fit:cover;display:block;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:4rem;position:absolute;inset:0;">🎵</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Travel Mood</div>
+        <h3 class="card-title">Ambient Sounds & Tracker</h3>
+        <p class="card-desc">Set the travel mood with ambient soundscapes and track your dream destinations.</p>
+        <a href="mood.html" class="btn btn-ghost btn-sm">Set the Mood →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ── -->
+<section>
+  <div class="section-header center">
+    <span class="section-label">✦ Real Reviews</span>
+    <h2 class="section-title">Travellers Love Us</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card" style="padding:0">
+      <div class="card-body" style="padding:28px">
+        <div style="color:var(--gold);font-size:1.2rem;margin-bottom:12px">★★★★★</div>
+        <p style="font-style:italic;color:var(--brown2);font-size:.9rem;line-height:1.7;margin-bottom:16px">"TravelNest helped me plan my solo Japan trip perfectly. The budget planner saved me so much stress!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:1.3rem">👩</div>
+          <div><div style="font-weight:600;font-size:.88rem;color:var(--brown)">Sarah K.</div><div style="font-size:.78rem;color:var(--gray3)">Solo Traveller, UK</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="card-body" style="padding:28px">
+        <div style="color:var(--gold);font-size:1.2rem;margin-bottom:12px">★★★★★</div>
+        <p style="font-style:italic;color:var(--brown2);font-size:.9rem;line-height:1.7;margin-bottom:16px">"The Trip Generator is genius. It suggested Kyoto and it turned out to be the best trip of my life."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:1.3rem">👨</div>
+          <div><div style="font-weight:600;font-size:.88rem;color:var(--brown)">Marco R.</div><div style="font-size:.78rem;color:var(--gray3)">Adventure Seeker, Italy</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="card-body" style="padding:28px">
+        <div style="color:var(--gold);font-size:1.2rem;margin-bottom:12px">★★★★☆</div>
+        <p style="font-style:italic;color:var(--brown2);font-size:.9rem;line-height:1.7;margin-bottom:16px">"Amazing destination cards and the ambient sound feature really helps me get into travel mode at home!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:1.3rem">👩</div>
+          <div><div style="font-weight:600;font-size:.88rem;color:var(--brown)">Amara L.</div><div style="font-size:.78rem;color:var(--gray3)">Family Traveller, Canada</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Newsletter ── -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <span class="section-label">✦ Stay Inspired</span>
+    <h2 class="section-title" style="margin-bottom:12px">Get Travel Inspiration<br>Every Week</h2>
+    <p class="section-sub">Destination guides, budget tips, and exclusive deals — straight to your inbox.</p>
+    <form class="newsletter-form" id="newsletterForm" novalidate>
+      <input type="email" id="newsletterEmail" placeholder="your@email.com" required autocomplete="email" />
+      <button type="submit" class="btn">Subscribe ✈️</button>
+    </form>
+    <p id="newsletterMsg" style="margin-top:10px;font-size:.84rem;color:rgba(255,255,255,.8);display:none"></p>
+  </div>
+</section>
+
+</div><!-- end page-wrapper -->
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Travel<span>Nest</span> 🪺</div>
+      <p class="footer-desc">Your trusted companion for discovering the world's most extraordinary destinations. Plan, dream, explore.</p>
+   <div class="footer-socials">
+  <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+  <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+         <li><a href="index.html">HOME</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+         <li><a href="budget.html">Budget Planner</a></li>
+        <li><a href="generator.html">Trip Generator</a></li>
+        <li><a href="mood.html">Travel Mood</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="feedback.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="feedback.html">Help Centre</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TravelNest. All rights reserved.</span>
+    <span>Made with ❤️ for explorers everywhere</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="../js/main.js"></script>
+<script src="../js/home.js"></script>
+</body>
+</html>
